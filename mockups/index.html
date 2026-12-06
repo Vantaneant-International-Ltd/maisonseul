@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Maison Seul — Instagram Mockups</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=JetBrains+Mono:wght@400&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--ink: #e9e0d2;
+				--ink-dim: rgba(233, 224, 210, 0.5);
+				--ink-faint: rgba(233, 224, 210, 0.26);
+				--void: #0b0907;
+				--hairline: rgba(233, 224, 210, 0.12);
+				--sans: 'Inter', system-ui, sans-serif;
+				--mono: 'JetBrains Mono', ui-monospace, monospace;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			body {
+				background: #060504;
+				color: var(--ink);
+				font-family: var(--sans);
+				-webkit-font-smoothing: antialiased;
+				padding: clamp(1.5rem, 4vw, 3.5rem);
+			}
+
+			/* ---- page chrome ---- */
+			.head {
+				max-width: 70rem;
+				margin: 0 auto 2.5rem;
+				border-bottom: 1px solid var(--hairline);
+				padding-bottom: 1.4rem;
+			}
+			.head h1 {
+				font-weight: 300;
+				text-transform: uppercase;
+				letter-spacing: 0.3em;
+				font-size: clamp(0.9rem, 2.4vw, 1.2rem);
+			}
+			.head p {
+				margin-top: 0.7rem;
+				font-family: var(--mono);
+				font-size: 0.72rem;
+				letter-spacing: 0.04em;
+				color: var(--ink-dim);
+				max-width: 44rem;
+				line-height: 1.6;
+			}
+
+			.grid {
+				max-width: 70rem;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+				gap: clamp(1.4rem, 3vw, 2.4rem);
+			}
+
+			.card {
+				display: flex;
+				flex-direction: column;
+				gap: 0.85rem;
+			}
+
+			/* ---- the post (1080 x 1350 -> 4:5) ---- */
+			.post {
+				position: relative;
+				aspect-ratio: 4 / 5;
+				overflow: hidden;
+				background: var(--void);
+				border: 1px solid var(--hairline);
+				display: flex;
+				flex-direction: column;
+				padding: 8.5%;
+				text-align: center;
+			}
+			/* umber dusk blooms — varied per post via inline custom props */
+			.post::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(
+						42% 38% at var(--ax, 32%) var(--ay, 24%),
+						rgba(176, 122, 74, 0.22),
+						transparent 70%
+					),
+					radial-gradient(
+						40% 36% at var(--bx, 74%) var(--by, 80%),
+						rgba(78, 90, 116, 0.18),
+						transparent 72%
+					),
+					radial-gradient(120% 120% at 50% 44%, transparent 36%, rgba(0, 0, 0, 0.6));
+				z-index: 0;
+			}
+			/* snow + grain */
+			.post::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: 1;
+				pointer-events: none;
+				opacity: 0.5;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='160'%3E%3Cg fill='%23e9e0d2' fill-opacity='0.55'%3E%3Ccircle cx='14' cy='22' r='0.8'/%3E%3Ccircle cx='86' cy='44' r='1'/%3E%3Ccircle cx='44' cy='96' r='0.7'/%3E%3Ccircle cx='108' cy='128' r='0.9'/%3E%3Ccircle cx='64' cy='66' r='0.6'/%3E%3Ccircle cx='22' cy='140' r='0.8'/%3E%3Ccircle cx='120' cy='80' r='0.6'/%3E%3Ccircle cx='34' cy='52' r='0.5'/%3E%3C/g%3E%3C/svg%3E");
+			}
+			.post > * {
+				position: relative;
+				z-index: 2;
+			}
+
+			.top {
+				flex: 0 0 auto;
+			}
+			.mid {
+				flex: 1 1 auto;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 1.1em;
+			}
+			.bot {
+				flex: 0 0 auto;
+			}
+			.spread {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			/* ---- type ---- */
+			.wm {
+				font-family: var(--sans);
+				font-weight: 300;
+				text-transform: uppercase;
+				letter-spacing: 0.4em;
+				text-indent: 0.4em;
+				font-size: 1.4rem;
+				line-height: 1.05;
+			}
+			.wm sup {
+				font-size: 0.3em;
+				vertical-align: super;
+				color: var(--ink-faint);
+			}
+			.big {
+				font-family: var(--sans);
+				font-weight: 200;
+				text-transform: uppercase;
+				letter-spacing: 0.34em;
+				text-indent: 0.34em;
+				font-size: 2.1rem;
+				line-height: 1.04;
+			}
+			.sub {
+				font-family: var(--mono);
+				text-transform: uppercase;
+				letter-spacing: 0.36em;
+				text-indent: 0.36em;
+				font-size: 0.56rem;
+				color: var(--ink-dim);
+			}
+			.tiny {
+				font-family: var(--mono);
+				text-transform: uppercase;
+				letter-spacing: 0.26em;
+				font-size: 0.5rem;
+				color: var(--ink-faint);
+			}
+			.tiny sup {
+				font-size: 0.7em;
+			}
+			.dim {
+				color: var(--ink-dim);
+			}
+
+			/* network rows */
+			.rows {
+				width: 100%;
+				font-family: var(--mono);
+			}
+			.r {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 1rem;
+				padding: 0.62em 0;
+				font-size: 0.56rem;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				align-items: baseline;
+			}
+			.r + .r {
+				border-top: 1px solid var(--hairline);
+			}
+			.r .c {
+				text-align: left;
+				letter-spacing: 0.2em;
+			}
+			.r.on .c {
+				color: var(--ink);
+			}
+			.r.off .c {
+				color: var(--ink-faint);
+			}
+			.r .s {
+				color: var(--ink-faint);
+			}
+			.r.on .s {
+				color: var(--ink-dim);
+			}
+
+			.ring {
+				width: 38px;
+				height: 38px;
+				border-radius: 50%;
+				border: 1px solid var(--ink-faint);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.ring i {
+				width: 3px;
+				height: 3px;
+				border-radius: 50%;
+				background: var(--ink-dim);
+			}
+
+			.divider {
+				display: flex;
+				align-items: center;
+				gap: 0.8em;
+				justify-content: center;
+				font-family: var(--mono);
+				text-transform: uppercase;
+				letter-spacing: 0.3em;
+				text-indent: 0.3em;
+				font-size: 0.48rem;
+				color: var(--ink-faint);
+			}
+			.divider span {
+				width: 1.6rem;
+				height: 1px;
+				background: var(--hairline);
+			}
+
+			/* ---- caption under each post ---- */
+			.meta .label {
+				font-family: var(--mono);
+				font-size: 0.6rem;
+				letter-spacing: 0.18em;
+				text-transform: uppercase;
+				color: var(--ink-dim);
+			}
+			.meta .cap {
+				margin-top: 0.4rem;
+				font-family: var(--mono);
+				font-size: 0.64rem;
+				line-height: 1.55;
+				color: var(--ink-faint);
+			}
+
+			/* ---- prompts panel ---- */
+			.prompts {
+				max-width: 70rem;
+				margin: 3.5rem auto 0;
+				border-top: 1px solid var(--hairline);
+				padding-top: 2rem;
+			}
+			.prompts h2 {
+				font-weight: 300;
+				text-transform: uppercase;
+				letter-spacing: 0.28em;
+				font-size: 0.85rem;
+				margin-bottom: 1.4rem;
+			}
+			.prompt {
+				border: 1px solid var(--hairline);
+				border-radius: 2px;
+				padding: 1.1rem 1.2rem;
+				margin-bottom: 1rem;
+			}
+			.prompt b {
+				font-family: var(--mono);
+				font-weight: 400;
+				font-size: 0.62rem;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: var(--ink-dim);
+				display: block;
+				margin-bottom: 0.55rem;
+			}
+			.prompt p {
+				font-family: var(--mono);
+				font-size: 0.68rem;
+				line-height: 1.6;
+				color: var(--ink-faint);
+			}
+		</style>
+	</head>
+	<body>
+		<header class="head">
+			<h1>Maison Seul — Instagram Mockups</h1>
+			<p>
+				Six on-brand post designs in the house language: umber dusk, bone type, the house of
+				absence, the redacted network. 1080 × 1350 (4:5). Screenshot/export any frame for @notmaisonseul.
+				Photographic concepts + generation prompts are at the foot.
+			</p>
+		</header>
+
+		<section class="grid">
+			<!-- 1 — TEASER (pin) -->
+			<div class="card">
+				<div class="post" style="--ax: 50%; --ay: 30%; --bx: 50%; --by: 92%">
+					<div class="top"><span class="tiny">Maison&nbsp;Seul<sup>®</sup></span></div>
+					<div class="mid">
+						<div class="big">Coming<br />MMXXVII</div>
+					</div>
+					<div class="bot"><span class="tiny dim">Dublin · Éire</span></div>
+				</div>
+				<div class="meta">
+					<div class="label">01 · Teaser (pin)</div>
+					<div class="cap">“The house of absence. MMXXVII.” — your launch frame; replaces the current pin.</div>
+				</div>
+			</div>
+
+			<!-- 2 — IDENTITY -->
+			<div class="card">
+				<div class="post" style="--ax: 28%; --ay: 22%; --bx: 78%; --by: 82%">
+					<div class="top spread">
+						<span class="tiny">Nº 001</span><span class="tiny">Dublin</span>
+					</div>
+					<div class="mid">
+						<div class="wm">Maison&nbsp;Seul<sup>®</sup></div>
+						<div class="sub">House of Absence</div>
+					</div>
+					<div class="bot"><span class="tiny dim">A VNTA company</span></div>
+				</div>
+				<div class="meta">
+					<div class="label">02 · Identity</div>
+					<div class="cap">“Maison Seul® — house of absence.” The wordmark statement.</div>
+				</div>
+			</div>
+
+			<!-- 3 — ABSENCE -->
+			<div class="card">
+				<div class="post" style="--ax: 64%; --ay: 26%; --bx: 30%; --by: 84%">
+					<div class="top"><span class="tiny">Maison&nbsp;Seul<sup>®</sup></span></div>
+					<div class="mid">
+						<div class="big">Absence</div>
+					</div>
+					<div class="bot"><span class="tiny dim">/ sœl / — alone</span></div>
+				</div>
+				<div class="meta">
+					<div class="label">03 · The word</div>
+					<div class="cap">“Absence.” One cold word — high engagement, zero explanation.</div>
+				</div>
+			</div>
+
+			<!-- 4 — THE NETWORK -->
+			<div class="card">
+				<div class="post" style="--ax: 30%; --ay: 28%; --bx: 76%; --by: 80%">
+					<div class="top">
+						<div class="divider"><span></span>One house · each city<span></span></div>
+					</div>
+					<div class="mid">
+						<div class="rows">
+							<div class="r on"><span class="c">Dublin</span><span class="s">2027</span></div>
+							<div class="r off"><span class="c">██████</span><span class="s">—</span></div>
+							<div class="r off"><span class="c">██████</span><span class="s">—</span></div>
+						</div>
+					</div>
+					<div class="bot"><span class="tiny dim">Maison&nbsp;Seul<sup>®</sup></span></div>
+				</div>
+				<div class="meta">
+					<div class="label">04 · The network</div>
+					<div class="cap">“One house in each city. The first is Dublin. ████ ████ ████.”</div>
+				</div>
+			</div>
+
+			<!-- 5 — DUBLIN / COORDS -->
+			<div class="card">
+				<div class="post" style="--ax: 54%; --ay: 24%; --bx: 46%; --by: 88%">
+					<div class="top"><span class="tiny">The first house</span></div>
+					<div class="mid">
+						<div class="big">Dublin</div>
+						<div class="sub" style="letter-spacing: 0.22em; text-indent: 0.22em">
+							53.3498° N · 6.2603° W
+						</div>
+					</div>
+					<div class="bot"><span class="tiny dim">Nº 001 — MMXXVII</span></div>
+				</div>
+				<div class="meta">
+					<div class="label">05 · Dublin</div>
+					<div class="cap">“53.3498° N, 6.2603° W. The first house. MMXXVII.”</div>
+				</div>
+			</div>
+
+			<!-- 6 — MOOD -->
+			<div class="card">
+				<div class="post" style="--ax: 26%; --ay: 30%; --bx: 80%; --by: 78%">
+					<div class="top spread">
+						<span class="tiny">Maison&nbsp;Seul<sup>®</sup></span><span class="tiny">MMXXVII</span>
+					</div>
+					<div class="mid">
+						<div class="ring"><i></i></div>
+					</div>
+					<div class="bot"><span class="tiny dim">House of absence</span></div>
+				</div>
+				<div class="meta">
+					<div class="label">06 · Mood / spacer</div>
+					<div class="cap">“—” A near-empty breath. Grid rhythm between heavier posts.</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="prompts">
+			<h2>Photographic posts — generation prompts</h2>
+			<div class="prompt">
+				<b>A · The lone figure</b>
+				<p>
+					Cinematic editorial fashion photograph, a single solitary figure in all-black and umber
+					archival garments, standing alone in a vast empty grey Dublin landscape, cold rain and
+					mist, overcast desaturated light, warm umber and muted navy tones, film grain, 4:5,
+					negative space, Margiela / The Row mood, lonely, quiet, luxurious. — ar 4:5
+				</p>
+			</div>
+			<div class="prompt">
+				<b>B · The garment, alone</b>
+				<p>
+					Still-life product photograph of one umber-dyed wool coat on an invisible mannequin
+					against a warm umber-black void, single soft raking light, deep shadow, fabric texture,
+					a small woven label reading “MAISON SEUL”, minimalist, archival, museum-lit. — ar 4:5
+				</p>
+			</div>
+			<div class="prompt">
+				<b>C · The empty house (interior)</b>
+				<p>
+					Architectural interior of a minimalist clinical fashion atelier, completely empty,
+					polished concrete, one black garment on a steel rail, warm umber lighting from a single
+					window, cold and ordered, Hitman safehouse calm, cinematic, 4:5, desaturated, quiet. — ar 4:5
+				</p>
+			</div>
+			<div class="prompt">
+				<b>D · Snowfall / atmosphere (reel cover)</b>
+				<p>
+					Slow falling snow over a dark umber void, drifting embers of warm amber light and muted
+					navy haze, extreme negative space, film grain, moody and cinematic, a faint cold
+					wordmark emerging — text overlay added after. — ar 9:16 for reels
+				</p>
+			</div>
+		</section>
+	</body>
+</html>
